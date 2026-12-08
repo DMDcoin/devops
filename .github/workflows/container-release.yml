@@ -253,8 +253,9 @@ jobs:
       - name: Report name
         id: report
         env:
+          IMAGE_NAME: ${{ needs.prepare.outputs.name }}
           PLATFORM: ${{ matrix.platform }}
-        run: echo "name=grype-${PLATFORM//\//-}" >> "$GITHUB_OUTPUT"
+        run: echo "name=grype-${IMAGE_NAME}-${PLATFORM//\//-}" >> "$GITHUB_OUTPUT"
 
       - name: Scan with Grype
         uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
